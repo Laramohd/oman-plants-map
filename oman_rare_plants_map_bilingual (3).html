@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    
+        <script>
+            L_NO_TOUCH = false;
+            L_DISABLE_3D = false;
+        </script>
+    
+    <style>html, body {width: 100%;height: 100%;margin: 0;padding: 0;}</style>
+    <style>#map {position:absolute;top:0;bottom:0;right:0;left:0;}</style>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.6.0/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-1.12.4.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/js/bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.6.0/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap-theme.min.css"/>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_01a1ca2671b37b739a032fa9f114d26d {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+            </style>
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.fullscreen/1.4.2/Control.FullScreen.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.fullscreen/1.4.2/Control.FullScreen.min.css"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/leaflet.markercluster.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.Default.css"/>
+</head>
+<body>
+    
+    
+<div style="
+     position: fixed; bottom: 20px; left: 20px; z-index: 9999;
+     background: white; padding: 10px 12px; border: 1px solid #ccc; border-radius: 10px;
+     font-family: Tahoma, Arial; direction: rtl;">
+  <div style="font-weight:bold; margin-bottom:6px;">الخريطة: نباتات نادرة/مستوطنة في عُمان</div>
+  <div>🔹 الأسماء الآن بالعربية + الإنجليزية</div>
+  <div>🔹 المواقع تقريبية لأغراض التوضيح</div>
+</div>
+    
+            <div class="folium-map" id="map_01a1ca2671b37b739a032fa9f114d26d" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_01a1ca2671b37b739a032fa9f114d26d = L.map(
+                "map_01a1ca2671b37b739a032fa9f114d26d",
+                {
+                    center: [20.5, 57.3],
+                    crs: L.CRS.EPSG3857,
+                    zoom: 6,
+                    zoomControl: true,
+                    preferCanvas: false,
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_2142c571b3b55239325a1e5ca949bec0 = L.tileLayer(
+                "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {"attribution": "Data by \u0026copy; \u003ca href=\"http://openstreetmap.org\"\u003eOpenStreetMap\u003c/a\u003e, under \u003ca href=\"http://www.openstreetmap.org/copyright\"\u003eODbL\u003c/a\u003e.", "detectRetina": false, "maxNativeZoom": 18, "maxZoom": 18, "minZoom": 0, "noWrap": false, "opacity": 1, "subdomains": "abc", "tms": false}
+            ).addTo(map_01a1ca2671b37b739a032fa9f114d26d);
+        
+    
+            L.control.fullscreen(
+                {"forceSeparateButton": false, "position": "topleft", "title": "Full Screen", "titleCancel": "Exit Full Screen"}
+            ).addTo(map_01a1ca2671b37b739a032fa9f114d26d);
+        
+    
+            var marker_cluster_b2563563563aa92d4be3679086f277ec = L.markerClusterGroup(
+                {}
+            );
+            map_01a1ca2671b37b739a032fa9f114d26d.addLayer(marker_cluster_b2563563563aa92d4be3679086f277ec);
+        
+    
+            var marker_a820c30c8a5e9bc0aa392a0339dcdb06 = L.marker(
+                [17.2, 54.1],
+                {}
+            ).addTo(marker_cluster_b2563563563aa92d4be3679086f277ec);
+        
+    
+            var icon_3080ba0b8591c3356f08f94edbd95812 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "leaf", "iconColor": "white", "markerColor": "green", "prefix": "glyphicon"}
+            );
+            marker_a820c30c8a5e9bc0aa392a0339dcdb06.setIcon(icon_3080ba0b8591c3356f08f94edbd95812);
+        
+    
+        var popup_9b5918cf94fe0679b56344676e408e54 = L.popup({"maxWidth": 300});
+
+        
+            var html_84bf0dba10d7fdc5dec30a55244dcefc = $(`<div id="html_84bf0dba10d7fdc5dec30a55244dcefc" style="width: 100.0%; height: 100.0%;">     <div style="direction:rtl; font-family:Tahoma, Arial; width:270px">         <h4 style="margin:0 0 6px 0;">شجرة اللبان (Boswellia sacra)</h4>         <div style="margin-bottom:8px;"><img src="https://upload.wikimedia.org/wikipedia/commons/4/4a/Boswellia_sacra_tree.jpg" style="width:260px;max-height:180px;object-fit:cover;border-radius:10px;"/></div>         <div style="font-size:13px; line-height:1.4;">أشجار اللبان الشهيرة عالميًا؛ تنمو على المنحدرات الصخرية في جبال ظفار وتُنتج راتنج اللبان.</div>         <div style="margin-top:6px;"><a href="https://ar.wikipedia.org/wiki/%D9%84%D8%A8%D8%A7%D9%86_%28%D9%86%D8%A8%D8%A7%D8%AA%29" target="_blank">رابط مرجعي</a></div>     </div>     </div>`)[0];
+            popup_9b5918cf94fe0679b56344676e408e54.setContent(html_84bf0dba10d7fdc5dec30a55244dcefc);
+        
+
+        marker_a820c30c8a5e9bc0aa392a0339dcdb06.bindPopup(popup_9b5918cf94fe0679b56344676e408e54)
+        ;
+
+        
+    
+    
+            marker_a820c30c8a5e9bc0aa392a0339dcdb06.bindTooltip(
+                `<div>
+                     شجرة اللبان (Boswellia sacra)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_7e688facee171f634645eb12bc488cd3 = L.marker(
+                [17.5, 54.3],
+                {}
+            ).addTo(marker_cluster_b2563563563aa92d4be3679086f277ec);
+        
+    
+            var icon_fc9d52ceff98fef9c0f90f3c37e4adcb = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "leaf", "iconColor": "white", "markerColor": "green", "prefix": "glyphicon"}
+            );
+            marker_7e688facee171f634645eb12bc488cd3.setIcon(icon_fc9d52ceff98fef9c0f90f3c37e4adcb);
+        
+    
+        var popup_d775516a76c94bae8b6868e46a37bc26 = L.popup({"maxWidth": 300});
+
+        
+            var html_314c768873a101a5369a9942812fbe20 = $(`<div id="html_314c768873a101a5369a9942812fbe20" style="width: 100.0%; height: 100.0%;">     <div style="direction:rtl; font-family:Tahoma, Arial; width:270px">         <h4 style="margin:0 0 6px 0;">الإفوربيا الظفارية (Euphorbia dhofarensis)</h4>         <div style="margin-bottom:8px;"><img src="https://upload.wikimedia.org/wikipedia/commons/5/5b/Euphorbia_dhofarensis.jpg" style="width:260px;max-height:180px;object-fit:cover;border-radius:10px;"/></div>         <div style="font-size:13px; line-height:1.4;">نبات عصاري محلي في ظفار؛ يفضّل الأودية الصخرية ضمن نطاق ارتفاعات منخفضة-متوسطة.</div>         <div style="margin-top:6px;"><a href="https://en.wikipedia.org/wiki/Euphorbia_dhofarensis" target="_blank">رابط مرجعي</a></div>     </div>     </div>`)[0];
+            popup_d775516a76c94bae8b6868e46a37bc26.setContent(html_314c768873a101a5369a9942812fbe20);
+        
+
+        marker_7e688facee171f634645eb12bc488cd3.bindPopup(popup_d775516a76c94bae8b6868e46a37bc26)
+        ;
+
+        
+    
+    
+            marker_7e688facee171f634645eb12bc488cd3.bindTooltip(
+                `<div>
+                     الإفوربيا الظفارية (Euphorbia dhofarensis)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_c2a4b565cfc94226b46611960b1ed64d = L.marker(
+                [17.1, 54.4],
+                {}
+            ).addTo(marker_cluster_b2563563563aa92d4be3679086f277ec);
+        
+    
+            var icon_e4083f1b8ff1a417a38ecaffa73631d0 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "leaf", "iconColor": "white", "markerColor": "green", "prefix": "glyphicon"}
+            );
+            marker_c2a4b565cfc94226b46611960b1ed64d.setIcon(icon_e4083f1b8ff1a417a38ecaffa73631d0);
+        
+    
+        var popup_08e3686d2bb42c25d3ae727a64be7546 = L.popup({"maxWidth": 300});
+
+        
+            var html_2ed041bacdb87ebaf3fab16608f2b423 = $(`<div id="html_2ed041bacdb87ebaf3fab16608f2b423" style="width: 100.0%; height: 100.0%;">     <div style="direction:rtl; font-family:Tahoma, Arial; width:270px">         <h4 style="margin:0 0 6px 0;">الترميناليا الظفارية (Terminalia dhofarica)</h4>         <div style="margin-bottom:8px;"><img src="https://upload.wikimedia.org/wikipedia/commons/4/45/Terminalia_dhofarica_leaf.jpg" style="width:260px;max-height:180px;object-fit:cover;border-radius:10px;"/></div>         <div style="font-size:13px; line-height:1.4;">شجرة كبيرة من الغابات الضبابية الجنوبية؛ مرتبطة بموسم الخريف في ظفار.</div>         <div style="margin-top:6px;"><a href="https://en.wikipedia.org/wiki/Terminalia_dhofarica" target="_blank">رابط مرجعي</a></div>     </div>     </div>`)[0];
+            popup_08e3686d2bb42c25d3ae727a64be7546.setContent(html_2ed041bacdb87ebaf3fab16608f2b423);
+        
+
+        marker_c2a4b565cfc94226b46611960b1ed64d.bindPopup(popup_08e3686d2bb42c25d3ae727a64be7546)
+        ;
+
+        
+    
+    
+            marker_c2a4b565cfc94226b46611960b1ed64d.bindTooltip(
+                `<div>
+                     الترميناليا الظفارية (Terminalia dhofarica)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_b27113e707bbc92d3c98ce52232e608b = L.marker(
+                [17.35, 54.25],
+                {}
+            ).addTo(marker_cluster_b2563563563aa92d4be3679086f277ec);
+        
+    
+            var icon_76d34f82e2965da28452b7b50f9a77f6 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "leaf", "iconColor": "white", "markerColor": "green", "prefix": "glyphicon"}
+            );
+            marker_b27113e707bbc92d3c98ce52232e608b.setIcon(icon_76d34f82e2965da28452b7b50f9a77f6);
+        
+    
+        var popup_a76afc0fe1e5d546849ec9dece7455ce = L.popup({"maxWidth": 300});
+
+        
+            var html_b6bbb44c3dcb8d1c40c306835dc06b26 = $(`<div id="html_b6bbb44c3dcb8d1c40c306835dc06b26" style="width: 100.0%; height: 100.0%;">     <div style="direction:rtl; font-family:Tahoma, Arial; width:270px">         <h4 style="margin:0 0 6px 0;">بليفاريس الظفارية (Blepharis dhofarensis)</h4>         <div style="margin-bottom:8px;"><img src="https://upload.wikimedia.org/wikipedia/commons/4/41/Blepharis.jpg" style="width:260px;max-height:180px;object-fit:cover;border-radius:10px;"/></div>         <div style="font-size:13px; line-height:1.4;">نبات عشبي/شجيري صغير؛ يوجد في البيئات الرطبة نسبيًا المتأثرة بالضباب في ظفار.</div>         <div style="margin-top:6px;"><a href="https://en.wikipedia.org/wiki/Blepharis" target="_blank">رابط مرجعي</a></div>     </div>     </div>`)[0];
+            popup_a76afc0fe1e5d546849ec9dece7455ce.setContent(html_b6bbb44c3dcb8d1c40c306835dc06b26);
+        
+
+        marker_b27113e707bbc92d3c98ce52232e608b.bindPopup(popup_a76afc0fe1e5d546849ec9dece7455ce)
+        ;
+
+        
+    
+    
+            marker_b27113e707bbc92d3c98ce52232e608b.bindTooltip(
+                `<div>
+                     بليفاريس الظفارية (Blepharis dhofarensis)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_9807c39c1c1bbd1ef1d0b24edb21e614 = L.marker(
+                [17.28, 54.18],
+                {}
+            ).addTo(marker_cluster_b2563563563aa92d4be3679086f277ec);
+        
+    
+            var icon_d571a6b2080867b42035d8ee85280bc7 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "leaf", "iconColor": "white", "markerColor": "green", "prefix": "glyphicon"}
+            );
+            marker_9807c39c1c1bbd1ef1d0b24edb21e614.setIcon(icon_d571a6b2080867b42035d8ee85280bc7);
+        
+    
+        var popup_f45529437b77e1c592176da32f99a74f = L.popup({"maxWidth": 300});
+
+        
+            var html_846bf2fd4cd8e8843664f93dd2605da3 = $(`<div id="html_846bf2fd4cd8e8843664f93dd2605da3" style="width: 100.0%; height: 100.0%;">     <div style="direction:rtl; font-family:Tahoma, Arial; width:270px">         <h4 style="margin:0 0 6px 0;">الألوة الظفارية (Aloe dhufarensis)</h4>         <div style="margin-bottom:8px;"><img src="https://upload.wikimedia.org/wikipedia/commons/b/b7/Aloe_dhufarensis_2.jpg" style="width:260px;max-height:180px;object-fit:cover;border-radius:10px;"/></div>         <div style="font-size:13px; line-height:1.4;">نبات عصاري نادر مستوطن في جنوب عُمان؛ أوراق لحمية مزرقة وأشواك طرفية.</div>         <div style="margin-top:6px;"><a href="https://en.wikipedia.org/wiki/Aloe_dhufarensis" target="_blank">رابط مرجعي</a></div>     </div>     </div>`)[0];
+            popup_f45529437b77e1c592176da32f99a74f.setContent(html_846bf2fd4cd8e8843664f93dd2605da3);
+        
+
+        marker_9807c39c1c1bbd1ef1d0b24edb21e614.bindPopup(popup_f45529437b77e1c592176da32f99a74f)
+        ;
+
+        
+    
+    
+            marker_9807c39c1c1bbd1ef1d0b24edb21e614.bindTooltip(
+                `<div>
+                     الألوة الظفارية (Aloe dhufarensis)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_2f324e9e2f403391b4b02768fbea33c8 = L.marker(
+                [17.42, 54.32],
+                {}
+            ).addTo(marker_cluster_b2563563563aa92d4be3679086f277ec);
+        
+    
+            var icon_523a1308db0f5bc4eabfd7b2761d3212 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "leaf", "iconColor": "white", "markerColor": "green", "prefix": "glyphicon"}
+            );
+            marker_2f324e9e2f403391b4b02768fbea33c8.setIcon(icon_523a1308db0f5bc4eabfd7b2761d3212);
+        
+    
+        var popup_5bbfcaef52a834f32c8cf4301e5e6444 = L.popup({"maxWidth": 300});
+
+        
+            var html_120c3b7493143ee474fe9ac0454c5c64 = $(`<div id="html_120c3b7493143ee474fe9ac0454c5c64" style="width: 100.0%; height: 100.0%;">     <div style="direction:rtl; font-family:Tahoma, Arial; width:270px">         <h4 style="margin:0 0 6px 0;">جمنوسبوريا الظفارية (Gymnosporia dhofarensis)</h4>         <div style="margin-bottom:8px;"><img src="https://upload.wikimedia.org/wikipedia/commons/7/7d/Gymnosporia.jpg" style="width:260px;max-height:180px;object-fit:cover;border-radius:10px;"/></div>         <div style="font-size:13px; line-height:1.4;">شُجيرة شائكة من مناطق انتقالية بين الجاف والرطب في جنوب عُمان.</div>         <div style="margin-top:6px;"><a href="https://en.wikipedia.org/wiki/Gymnosporia" target="_blank">رابط مرجعي</a></div>     </div>     </div>`)[0];
+            popup_5bbfcaef52a834f32c8cf4301e5e6444.setContent(html_120c3b7493143ee474fe9ac0454c5c64);
+        
+
+        marker_2f324e9e2f403391b4b02768fbea33c8.bindPopup(popup_5bbfcaef52a834f32c8cf4301e5e6444)
+        ;
+
+        
+    
+    
+            marker_2f324e9e2f403391b4b02768fbea33c8.bindTooltip(
+                `<div>
+                     جمنوسبوريا الظفارية (Gymnosporia dhofarensis)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_a87ed4e852c4d39881c7be5857d78e02 = L.marker(
+                [23.05, 57.65],
+                {}
+            ).addTo(marker_cluster_b2563563563aa92d4be3679086f277ec);
+        
+    
+            var icon_0b14bec787311e4406ec37da1f28b13c = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "leaf", "iconColor": "white", "markerColor": "green", "prefix": "glyphicon"}
+            );
+            marker_a87ed4e852c4d39881c7be5857d78e02.setIcon(icon_0b14bec787311e4406ec37da1f28b13c);
+        
+    
+        var popup_525a82234e89e23ed5c4fea38e242fe7 = L.popup({"maxWidth": 300});
+
+        
+            var html_c093e57a8c4c550a73bf5e1b880e555e = $(`<div id="html_c093e57a8c4c550a73bf5e1b880e555e" style="width: 100.0%; height: 100.0%;">     <div style="direction:rtl; font-family:Tahoma, Arial; width:270px">         <h4 style="margin:0 0 6px 0;">السيارسيا أوشيري (Searsia aucheri)</h4>         <div style="margin-bottom:8px;"><img src="https://upload.wikimedia.org/wikipedia/commons/3/31/Rhus_trichocarpa.jpg" style="width:260px;max-height:180px;object-fit:cover;border-radius:10px;"/></div>         <div style="font-size:13px; line-height:1.4;">نوع محلي في سفوح جبال الحجر الشمالية؛ يفضّل المنحدرات الصخرية والأودية.</div>         <div style="margin-top:6px;"><a href="https://en.wikipedia.org/wiki/Searsia_aucheri" target="_blank">رابط مرجعي</a></div>     </div>     </div>`)[0];
+            popup_525a82234e89e23ed5c4fea38e242fe7.setContent(html_c093e57a8c4c550a73bf5e1b880e555e);
+        
+
+        marker_a87ed4e852c4d39881c7be5857d78e02.bindPopup(popup_525a82234e89e23ed5c4fea38e242fe7)
+        ;
+
+        
+    
+    
+            marker_a87ed4e852c4d39881c7be5857d78e02.bindTooltip(
+                `<div>
+                     السيارسيا أوشيري (Searsia aucheri)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_30f9156ab8c38ca28c33355ea93bf16e = L.marker(
+                [22.9, 57.5],
+                {}
+            ).addTo(marker_cluster_b2563563563aa92d4be3679086f277ec);
+        
+    
+            var icon_48f3f01023c7158d224b381669c79b47 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "leaf", "iconColor": "white", "markerColor": "green", "prefix": "glyphicon"}
+            );
+            marker_30f9156ab8c38ca28c33355ea93bf16e.setIcon(icon_48f3f01023c7158d224b381669c79b47);
+        
+    
+        var popup_80838d35d985ecc93d4a94a3a1b8b1e0 = L.popup({"maxWidth": 300});
+
+        
+            var html_33e599d7051862196bfb3092ee1ceae4 = $(`<div id="html_33e599d7051862196bfb3092ee1ceae4" style="width: 100.0%; height: 100.0%;">     <div style="direction:rtl; font-family:Tahoma, Arial; width:270px">         <h4 style="margin:0 0 6px 0;">المورينغا (Moringa peregrina)</h4>         <div style="margin-bottom:8px;"><img src="https://upload.wikimedia.org/wikipedia/commons/4/41/Moringa_peregrina.jpg" style="width:260px;max-height:180px;object-fit:cover;border-radius:10px;"/></div>         <div style="font-size:13px; line-height:1.4;">شجرة معمّرة في الأودية والجبال؛ لها استخدامات غذائية ودوائية تقليدية.</div>         <div style="margin-top:6px;"><a href="https://en.wikipedia.org/wiki/Moringa_peregrina" target="_blank">رابط مرجعي</a></div>     </div>     </div>`)[0];
+            popup_80838d35d985ecc93d4a94a3a1b8b1e0.setContent(html_33e599d7051862196bfb3092ee1ceae4);
+        
+
+        marker_30f9156ab8c38ca28c33355ea93bf16e.bindPopup(popup_80838d35d985ecc93d4a94a3a1b8b1e0)
+        ;
+
+        
+    
+    
+            marker_30f9156ab8c38ca28c33355ea93bf16e.bindTooltip(
+                `<div>
+                     المورينغا (Moringa peregrina)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_aba8a4488a4bb64492ab81e5001a867d = L.marker(
+                [23.6, 58.45],
+                {}
+            ).addTo(marker_cluster_b2563563563aa92d4be3679086f277ec);
+        
+    
+            var icon_926cd7c83f574a7ca6a7c64f454a8c4a = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "leaf", "iconColor": "white", "markerColor": "green", "prefix": "glyphicon"}
+            );
+            marker_aba8a4488a4bb64492ab81e5001a867d.setIcon(icon_926cd7c83f574a7ca6a7c64f454a8c4a);
+        
+    
+        var popup_a4a5f98d2de458f6760ef1d9ab34ffdf = L.popup({"maxWidth": 300});
+
+        
+            var html_2ae8a3f07f331f3bd598169502a5ad84 = $(`<div id="html_2ae8a3f07f331f3bd598169502a5ad84" style="width: 100.0%; height: 100.0%;">     <div style="direction:rtl; font-family:Tahoma, Arial; width:270px">         <h4 style="margin:0 0 6px 0;">شجرة السدر (Ziziphus spina-christi)</h4>         <div style="margin-bottom:8px;"><img src="https://upload.wikimedia.org/wikipedia/commons/4/4e/Ziziphus_spina-christi_tree.jpg" style="width:260px;max-height:180px;object-fit:cover;border-radius:10px;"/></div>         <div style="font-size:13px; line-height:1.4;">شجرة معمّرة تتحمّل الجفاف شائعة محليًا؛ ثمارها وأوراقها ذات استخدامات تقليدية.</div>         <div style="margin-top:6px;"><a href="https://en.wikipedia.org/wiki/Ziziphus_spina-christi" target="_blank">رابط مرجعي</a></div>     </div>     </div>`)[0];
+            popup_a4a5f98d2de458f6760ef1d9ab34ffdf.setContent(html_2ae8a3f07f331f3bd598169502a5ad84);
+        
+
+        marker_aba8a4488a4bb64492ab81e5001a867d.bindPopup(popup_a4a5f98d2de458f6760ef1d9ab34ffdf)
+        ;
+
+        
+    
+    
+            marker_aba8a4488a4bb64492ab81e5001a867d.bindTooltip(
+                `<div>
+                     شجرة السدر (Ziziphus spina-christi)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_9310e82bfe45f681f3c176cb46ba2512 = L.marker(
+                [22.4, 57.0],
+                {}
+            ).addTo(marker_cluster_b2563563563aa92d4be3679086f277ec);
+        
+    
+            var icon_0af011b3a3eef72b6958d10da949098e = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "leaf", "iconColor": "white", "markerColor": "green", "prefix": "glyphicon"}
+            );
+            marker_9310e82bfe45f681f3c176cb46ba2512.setIcon(icon_0af011b3a3eef72b6958d10da949098e);
+        
+    
+        var popup_7d7a79819c93a36f836eb71ccdc78a44 = L.popup({"maxWidth": 300});
+
+        
+            var html_de462f7d8c1d2e1b0c6876ba6779f475 = $(`<div id="html_de462f7d8c1d2e1b0c6876ba6779f475" style="width: 100.0%; height: 100.0%;">     <div style="direction:rtl; font-family:Tahoma, Arial; width:270px">         <h4 style="margin:0 0 6px 0;">الأكاسيا/السمر (Acacia tortilis)</h4>         <div style="margin-bottom:8px;"><img src="https://upload.wikimedia.org/wikipedia/commons/1/1e/Acacia_tortilis.jpg" style="width:260px;max-height:180px;object-fit:cover;border-radius:10px;"/></div>         <div style="font-size:13px; line-height:1.4;">شجرة صحرواية مهمة للمرعى وتثبيت التربة؛ منتشرة في السهول والداخليات.</div>         <div style="margin-top:6px;"><a href="https://en.wikipedia.org/wiki/Vachellia_tortilis" target="_blank">رابط مرجعي</a></div>     </div>     </div>`)[0];
+            popup_7d7a79819c93a36f836eb71ccdc78a44.setContent(html_de462f7d8c1d2e1b0c6876ba6779f475);
+        
+
+        marker_9310e82bfe45f681f3c176cb46ba2512.bindPopup(popup_7d7a79819c93a36f836eb71ccdc78a44)
+        ;
+
+        
+    
+    
+            marker_9310e82bfe45f681f3c176cb46ba2512.bindTooltip(
+                `<div>
+                     الأكاسيا/السمر (Acacia tortilis)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_e2b18dbfec810dab2297ec9288059343 = L.marker(
+                [17.12, 54.11],
+                {}
+            ).addTo(marker_cluster_b2563563563aa92d4be3679086f277ec);
+        
+    
+            var icon_12258e8c14d3de608b2d986b8eb688a4 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "leaf", "iconColor": "white", "markerColor": "green", "prefix": "glyphicon"}
+            );
+            marker_e2b18dbfec810dab2297ec9288059343.setIcon(icon_12258e8c14d3de608b2d986b8eb688a4);
+        
+    
+        var popup_c0c69a167731953fa252024643d67aea = L.popup({"maxWidth": 300});
+
+        
+            var html_f9eac590a3b98cdc52e164992f8e3965 = $(`<div id="html_f9eac590a3b98cdc52e164992f8e3965" style="width: 100.0%; height: 100.0%;">     <div style="direction:rtl; font-family:Tahoma, Arial; width:270px">         <h4 style="margin:0 0 6px 0;">البردقوش (Origanum majorana)</h4>         <div style="margin-bottom:8px;"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6d/Origanum_majorana_002.JPG" style="width:260px;max-height:180px;object-fit:cover;border-radius:10px;"/></div>         <div style="font-size:13px; line-height:1.4;">نبات عطري؛ يُزرع ويُستخدم في المشروبات والتداوي الشعبي.</div>         <div style="margin-top:6px;"><a href="https://en.wikipedia.org/wiki/Origanum_majorana" target="_blank">رابط مرجعي</a></div>     </div>     </div>`)[0];
+            popup_c0c69a167731953fa252024643d67aea.setContent(html_f9eac590a3b98cdc52e164992f8e3965);
+        
+
+        marker_e2b18dbfec810dab2297ec9288059343.bindPopup(popup_c0c69a167731953fa252024643d67aea)
+        ;
+
+        
+    
+    
+            marker_e2b18dbfec810dab2297ec9288059343.bindTooltip(
+                `<div>
+                     البردقوش (Origanum majorana)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_9a323e5b4f80c8d71f8d2e3a3b302800 = L.marker(
+                [17.26, 54.21],
+                {}
+            ).addTo(marker_cluster_b2563563563aa92d4be3679086f277ec);
+        
+    
+            var icon_f29330c0b723adfb89b8cb44e2ae2987 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "leaf", "iconColor": "white", "markerColor": "green", "prefix": "glyphicon"}
+            );
+            marker_9a323e5b4f80c8d71f8d2e3a3b302800.setIcon(icon_f29330c0b723adfb89b8cb44e2ae2987);
+        
+    
+        var popup_64b0dc81126aefa03638cfefb0a98888 = L.popup({"maxWidth": 300});
+
+        
+            var html_a373c8776c38554d09f396f991bdb142 = $(`<div id="html_a373c8776c38554d09f396f991bdb142" style="width: 100.0%; height: 100.0%;">     <div style="direction:rtl; font-family:Tahoma, Arial; width:270px">         <h4 style="margin:0 0 6px 0;">المريمية (Salvia)</h4>         <div style="margin-bottom:8px;"><img src="https://upload.wikimedia.org/wikipedia/commons/5/5f/Salvia_officinalis_habitus_2.jpg" style="width:260px;max-height:180px;object-fit:cover;border-radius:10px;"/></div>         <div style="font-size:13px; line-height:1.4;">جنس يضم المئات من الأنواع؛ مذكورة محليًا لأغراض عطرية وطبية تقليدية.</div>         <div style="margin-top:6px;"><a href="https://en.wikipedia.org/wiki/Salvia" target="_blank">رابط مرجعي</a></div>     </div>     </div>`)[0];
+            popup_64b0dc81126aefa03638cfefb0a98888.setContent(html_a373c8776c38554d09f396f991bdb142);
+        
+
+        marker_9a323e5b4f80c8d71f8d2e3a3b302800.bindPopup(popup_64b0dc81126aefa03638cfefb0a98888)
+        ;
+
+        
+    
+    
+            marker_9a323e5b4f80c8d71f8d2e3a3b302800.bindTooltip(
+                `<div>
+                     المريمية (Salvia)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+</script>
+</html>
